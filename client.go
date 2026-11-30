@@ -107,6 +107,10 @@ func NewClient(appID, appSecret string, opts ...Option) *Client {
 	if appID == "" || appSecret == "" {
 		panic("opensdk: appID and appSecret are required")
 	}
+	return newClient(appID, appSecret, opts...)
+}
+
+func newClient(appID, appSecret string, opts ...Option) *Client {
 	c := &Client{
 		appID:         appID,
 		appSecret:     appSecret,
