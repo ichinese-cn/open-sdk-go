@@ -3,7 +3,7 @@
 package opensdk
 
 // Version is the SDK's version (it follows the open API's).
-const Version = "1.0.0-rc.11"
+const Version = "1.0.0-rc.12"
 
 // DefaultBaseURL is the open API's address from the release configuration (sdks/release.json);
 // WithBaseURL overrides it.
@@ -53,6 +53,8 @@ var Scopes = []string{
 	"me:learning:readonly",
 	"me:words:readonly",
 	"me:words",
+	"me:organizations:readonly",
+	"me:teacher:certification:readonly",
 	"insights:readonly",
 }
 
@@ -212,6 +214,8 @@ var OperationTokens = func() map[string][]TokenType {
 	m["listGrayAvatarFrames"] = []TokenType{TokenApp}
 	m["assignGrayAvatarFrame"] = []TokenType{TokenApp}
 	m["getGrayCommunityPostCounts"] = []TokenType{TokenApp}
+	m["listGrayMyOrganizations"] = []TokenType{TokenUser}
+	m["getGrayMyTeacherCertification"] = []TokenType{TokenUser}
 	return m
 }()
 
@@ -331,6 +335,12 @@ const ScopeMeWordsReadonly = "me:words:readonly"
 
 // ScopeMeWords is the scope me:words.
 const ScopeMeWords = "me:words"
+
+// ScopeMeOrganizationsReadonly is the scope me:organizations:readonly.
+const ScopeMeOrganizationsReadonly = "me:organizations:readonly"
+
+// ScopeMeTeacherCertificationReadonly is the scope me:teacher:certification:readonly.
+const ScopeMeTeacherCertificationReadonly = "me:teacher:certification:readonly"
 
 // ScopeInsightsReadonly is the scope insights:readonly.
 const ScopeInsightsReadonly = "insights:readonly"

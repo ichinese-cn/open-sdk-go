@@ -726,3 +726,23 @@ func (c *Client) AssignGrayAvatarFrame(ctx context.Context, body any, opts ...Ca
 func (c *Client) GetGrayCommunityPostCounts(ctx context.Context, query Params, opts ...CallOption) (Object, error) {
 	return c.call(ctx, &callSpec{id: "getGrayCommunityPostCounts", method: "GET", path: "/gray/community/post-counts", query: query, tokenTypes: []TokenType{TokenApp}}, opts)
 }
+
+// ListGrayMyOrganizations calls GET /gray/me/organizations: List the authorized user's institutions
+//
+// Tokens: user; scopes: me:organizations:readonly.
+// Query: page_size, page_token.
+func (c *Client) ListGrayMyOrganizations(ctx context.Context, query Params, opts ...CallOption) (Object, error) {
+	return c.call(ctx, &callSpec{id: "listGrayMyOrganizations", method: "GET", path: "/gray/me/organizations", query: query, tokenTypes: []TokenType{TokenUser}}, opts)
+}
+
+// ListGrayMyOrganizationsAll yields every item of ListGrayMyOrganizations, page after page (page_size 100 unless query sets it).
+func (c *Client) ListGrayMyOrganizationsAll(ctx context.Context, query Params, opts ...CallOption) iter.Seq2[Object, error] {
+	return c.iterate(ctx, &callSpec{id: "listGrayMyOrganizations", method: "GET", path: "/gray/me/organizations", query: query, tokenTypes: []TokenType{TokenUser}}, opts)
+}
+
+// GetGrayMyTeacherCertification calls GET /gray/me/teacher-certification: Get the authorized user's teacher certification and expiry date
+//
+// Tokens: user; scopes: me:teacher:certification:readonly.
+func (c *Client) GetGrayMyTeacherCertification(ctx context.Context, opts ...CallOption) (Object, error) {
+	return c.call(ctx, &callSpec{id: "getGrayMyTeacherCertification", method: "GET", path: "/gray/me/teacher-certification", tokenTypes: []TokenType{TokenUser}}, opts)
+}
